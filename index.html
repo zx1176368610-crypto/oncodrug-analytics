@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OncoDrug Intelligence | 肿瘤药物敏感性分析平台</title>
+<style>
+:root{--navy:#10243b;--navy2:#183653;--blue:#2878c8;--cyan:#35a7b7;--bg:#f3f6fa;--card:#fff;--text:#1c2b3a;--muted:#718096;--line:#e4eaf1;--green:#188568;--orange:#c47b28;--red:#c65353}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);font-size:14px}
+.app{display:flex;min-height:100vh}.sidebar{width:238px;background:var(--navy);color:#dce7f2;padding:24px 15px;flex-shrink:0}.brand{padding:0 12px 27px;border-bottom:1px solid #2b4056}.brand strong{display:block;font-size:18px;letter-spacing:.3px;color:white}.brand small{display:block;color:#9db1c6;margin-top:7px;font-size:10px;letter-spacing:1.3px}.nav-label{font-size:10px;color:#8298ae;padding:24px 12px 9px;text-transform:uppercase;letter-spacing:1.4px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:7px;background:transparent;color:#c6d4e2;text-align:left;margin:3px 0;cursor:pointer;font-size:13px}.nav button:hover,.nav button.active{background:#24435f;color:white}.nav .ico{width:17px;text-align:center;font-size:15px}.side-foot{position:sticky;top:calc(100vh - 100px);margin:55px 10px 0;color:#8ea3b8;font-size:11px;line-height:1.7}.main{flex:1;min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--text);font-weight:600}.topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.pill{padding:6px 10px;border-radius:20px;background:#edf6f4;color:var(--green);font-size:11px}.content{padding:28px 32px 45px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;gap:15px}.page-head h1{margin:0;font-size:23px;font-weight:650;letter-spacing:-.4px}.page-head p{margin:7px 0 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #d7e0e9;background:white;color:#34475b;padding:9px 13px;border-radius:6px;font-size:12px;cursor:pointer}.btn:hover{border-color:var(--blue);color:var(--blue)}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.primary:hover{background:#1f68ae}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:18px;box-shadow:0 1px 2px #152c4208;min-width:0}.kpi-label{font-size:12px;color:var(--muted)}.kpi-value{font-size:27px;font-weight:650;margin:9px 0 5px;letter-spacing:-.7px}.kpi-note{font-size:11px;color:var(--muted)}.kpi-note em{color:var(--green);font-style:normal}.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.card-title h3{font-size:14px;margin:0;font-weight:650}.card-title span{font-size:11px;color:var(--muted)}.chart{width:100%;height:260px;display:block}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th{text-align:left;color:#718096;font-weight:550;background:#f8fafc;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid #edf1f5}tr:last-child td{border-bottom:0}.tag{display:inline-block;border-radius:4px;padding:4px 7px;background:#edf4fb;color:#3977ae;font-size:10px}.tag.green{background:#eaf6f1;color:#188568}.tag.orange{background:#fff4e7;color:#b87829}.muted{color:var(--muted)}.section{display:none}.section.active{display:block}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;color:#65758a}.field input,.field select{border:1px solid #dbe3eb;border-radius:6px;padding:9px 10px;background:white;color:var(--text);font:inherit;min-width:0}.formgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:15px 0}.note{padding:11px 13px;background:#f0f6fb;border:1px solid #dceaf5;border-radius:6px;color:#56718b;font-size:11px;line-height:1.6}.upload{border:1px dashed #b8c9d9;border-radius:8px;padding:26px;text-align:center;background:#fafcfe}.upload input{max-width:230px;font-size:12px}.heatmap{display:grid;grid-template-columns:125px repeat(5,minmax(55px,1fr));gap:5px;align-items:center;font-size:11px}.heat-head{color:var(--muted);text-align:center;padding:7px 0}.heat-name{color:#536579}.heat-cell{height:35px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#173047;font-weight:600}.metric{font-size:11px;color:var(--muted)}.report{line-height:1.8;font-size:13px;color:#42556a}.report h3{color:var(--text);font-size:14px}.footer{text-align:center;color:#98a5b3;font-size:10px;margin-top:28px}.toast{position:fixed;right:25px;bottom:25px;background:#173653;color:white;padding:12px 17px;border-radius:7px;box-shadow:0 8px 25px #10243b30;display:none;z-index:5}
+@media(max-width:900px){.sidebar{width:190px}.content{padding:22px 18px}.kpis{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:13px}.brand{padding:4px 8px 12px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:4px;margin-top:10px}.nav button{white-space:nowrap;width:auto;padding:9px}.nav .ico{display:none}.topbar{height:52px;padding:0 15px}.content{padding:18px 12px}.page-head{display:block}.actions{margin-top:13px}.kpi-value{font-size:23px}.formgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><strong>OncoDrug Intelligence</strong><small>DRUG RESPONSE ANALYTICS</small></div>
+ <div class="nav-label">Workspace</div>
+ <nav class="nav">
+  <button class="active" data-page="overview"><span class="ico">▦</span>分析总览</button>
+  <button data-page="experiments"><span class="ico">◫</span>实验数据</button>
+  <button data-page="dose"><span class="ico">⌁</span>剂量反应</button>
+  <button data-page="sensitivity"><span class="ico">▧</span>敏感性比较</button>
+  <button data-page="models"><span class="ico">⬡</span>肿瘤模型</button>
+  <button data-page="reports"><span class="ico">▤</span>分析报告</button>
+ </nav>
+ <div class="nav-label">Data tools</div>
+ <nav class="nav"><button data-page="import"><span class="ico">⇧</span>数据导入 / 导出</button></nav>
+ <div class="side-foot">ONCOLOGY RESEARCH DATA<br>Demonstration environment · v1.0</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">Research workspace　/　<b id="crumb">分析总览</b></div><div class="topright"><span class="pill">● 演示环境</span><span>数据更新时间：2026-12-15</span></div></header>
+ <div class="content">
+  <section class="section active" id="overview">
+   <div class="page-head"><div><h1>药物敏感性分析总览</h1><p>汇总药物筛选实验、肿瘤模型及剂量反应分析结果。</p></div><div class="actions"><button class="btn" onclick="downloadCSV()">导出分析数据 ↓</button><button class="btn primary" onclick="go('experiments')">查看实验数据 →</button></div></div>
+   <div class="grid kpis">
+    <div class="card"><div class="kpi-label">药物化合物</div><div class="kpi-value" id="kDrugs">12</div><div class="kpi-note">已纳入演示分析的化合物</div></div>
+    <div class="card"><div class="kpi-label">肿瘤模型</div><div class="kpi-value" id="kModels">15</div><div class="kpi-note">PDO / PDX / 细胞系模型</div></div>
+    <div class="card"><div class="kpi-label">实验记录</div><div class="kpi-value" id="kExperiments">180</div><div class="kpi-note">剂量反应实验数据点</div></div>
+    <div class="card"><div class="kpi-label">可分析组合</div><div class="kpi-value">42</div><div class="kpi-note"><em>示例数据集</em> · 非真实研发绩效</div></div>
+   </div>
+   <div class="grid two">
+    <div class="card"><div class="card-title"><h3>代表性剂量反应曲线</h3><span>模拟实验 · % cell viability</span></div><canvas id="overviewCurve" class="chart"></canvas><div class="legend"><span><i class="dot" style="background:#2878c8"></i>Compound A · PDO-001</span><span><i class="dot" style="background:#35a7b7"></i>Compound B · PDO-001</span></div></div>
+    <div class="card"><div class="card-title"><h3>模型敏感性分布</h3><span>按示例 IC50 分组</span></div><canvas id="distribution" class="chart"></canvas></div>
+   </div>
+   <div class="card" style="margin-top:16px"><div class="card-title"><h3>近期分析结果</h3><span>示例数据 · IC50 越低表示体外敏感性越高</span></div><div class="table-wrap"><table><thead><tr><th>药物</th><th>肿瘤模型</th><th>靶点 / 机制</th><th>IC50 (μM)</th><th>数据状态</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+  </section>
+  <section class="section" id="experiments">
+   <div class="page-head"><div><h1>实验数据管理</h1><p>查看并维护药物、肿瘤模型及剂量反应实验记录。</p></div><div class="actions"><button class="btn" onclick="downloadCSV()">导出 CSV ↓</button><button class="btn primary" onclick="document.getElementById('newExp').scrollIntoView({behavior:'smooth'})">＋ 新增记录</button></div></div>
+   <div class="card"><div class="card-title"><h3>实验记录</h3><span id="recordCount">180 条记录</span></div><div class="table-wrap"><table><thead><tr><th>Experiment ID</th><th>Compound</th><th>Model</th><th>Concentration (μM)</th><th>Viability (%)</th><th>Replicate</th><th>日期</th></tr></thead><tbody id="experimentRows"></tbody></table></div></div>
+   <div class="card" id="newExp" style="margin-top:16px"><div class="card-title"><h3>新增实验数据点</h3><span>仅保存在当前浏览器会话</span></div><div class="formgrid">
+    <div class="field"><label>药物化合物</label><select id="newDrug"><option>Compound A</option><option>Compound B</option><option>Compound C</option><option>Compound D</option></select></div>
+    <div class="field"><label>肿瘤模型</label><select id="newModel"><option>PDO-001</option><option>PDO-002</option><option>PDX-003</option><option>CL-004</option></select></div>
+    <div class="field"><label>浓度 (μM)</label><input id="newConc" type="number" min="0" step="any" value="1"></div>
+    <div class="field"><label>细胞存活率 (%)</label><input id="newViability" type="number" min="0" max="150" value="55"></div>
+   </div><button class="btn primary" onclick="addExperiment()">添加数据点</button></div>
+  </section>
+  <section class="section" id="dose">
+   <div class="page-head"><div><h1>剂量反应分析</h1><p>查看浓度与细胞存活率之间的关系，并估算示例 IC50。</p></div><div class="actions"><button class="btn" onclick="drawDose()">重新计算 ↻</button></div></div>
+   <div class="card"><div class="formgrid">
+    <div class="field"><label>药物化合物</label><select id="doseDrug" onchange="drawDose()"><option>Compound A</option><option>Compound B</option><option>Compound C</option><option>Compound D</option></select></div>
+    <div class="field"><label>肿瘤模型</label><select id="doseModel" onchange="drawDose()"><option>PDO-001</option><option>PDO-002</option><option>PDX-003</option><option>CL-004</option></select></div>
+    <div class="field"><label>分析指标</label><select disabled><option>Cell viability (%)</option></select></div>
+    <div class="field"><label>拟合方法</label><select disabled><option>4-parameter logistic (illustrative)</option></select></div>
+   </div><div class="note">说明：当前版本使用示例数据及简化的剂量反应曲线展示。页面给出的 IC50 为演示估算值，不替代经过验证的非线性回归分析。</div></div>
+   <div class="grid two" style="margin-top:16px">
+    <div class="card"><div class="card-title"><h3>剂量反应曲线</h3><span>浓度采用 log10 刻度</span></div><canvas id="doseCurve" class="chart"></canvas></div>
+    <div class="card"><div class="card-title"><h3>分析摘要</h3><span>当前选择</span></div><div style="padding:15px 3px"><div class="metric">估算 IC50</div><div class="kpi-value" id="ic50Value">0.42 μM</div><p class="muted" style="font-size:12px;line-height:1.7" id="doseSummary">当前模型对 Compound A 显示中等体外敏感性。</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="metric">数据点数</div><h2 id="dosePoints">8</h2><div class="metric">观察到的最低存活率</div><h2 id="minViability">12%</h2></div></div>
+   </div>
+  </section>
+  <section class="section" id="sensitivity">
+   <div class="page-head"><div><h1>药物敏感性比较</h1><p>通过 IC50 矩阵比较不同药物在不同肿瘤模型中的体外响应。</p></div><div class="actions"><button class="btn" onclick="downloadSensitivity()">导出敏感性矩阵 ↓</button></div></div>
+   <div class="card"><div class="card-title"><h3>IC50 热图（μM）</h3><span>颜色越浅代表示例 IC50 越低</span></div><div id="heatmap" class="heatmap"></div><div class="legend"><span><i class="dot" style="background:#d8eee8"></i>较低 IC50</span><span><i class="dot" style="background:#f8e9c9"></i>中等 IC50</span><span><i class="dot" style="background:#f3d6d6"></i>较高 IC50</span></div></div>
+   <div class="grid two" style="margin-top:16px"><div class="card"><div class="card-title"><h3>模型间 IC50 比较</h3><span>Compound A</span></div><canvas id="compareChart" class="chart"></canvas></div><div class="card"><div class="card-title"><h3>结果解读</h3></div><div class="report"><p>在这组模拟数据中，不同肿瘤模型对同一化合物呈现不同的体外响应水平。</p><p>IC50 可用于描述达到半数最大抑制效应所需的药物浓度。跨实验比较时，应同时考虑实验条件、检测方法、暴露时间和数据拟合质量。</p><p><b>注意：</b>体外敏感性结果不能直接等同于临床疗效，也不能单独用于患者治疗决策。</p></div></div></div>
+  </section>
+  <section class="section" id="models">
+   <div class="page-head"><div><h1>肿瘤模型资源</h1><p>查看参与药物筛选的细胞系、PDO 与 PDX 模型。</p></div></div>
+   <div class="grid kpis"><div class="card"><div class="kpi-label">PDO 模型</div><div class="kpi-value">6</div><div class="kpi-note">患者来源类器官</div></div><div class="card"><div class="kpi-label">PDX 模型</div><div class="kpi-value">4</div><div class="kpi-note">患者来源异种移植模型</div></div><div class="card"><div class="kpi-label">细胞系</div><div class="kpi-value">5</div><div class="kpi-note">体外细胞模型</div></div><div class="card"><div class="kpi-label">癌种类别</div><div class="kpi-value">4</div><div class="kpi-note">示例模型分类</div></div></div>
+   <div class="card"><div class="card-title"><h3>模型信息</h3><span>虚构示例，不对应真实患者或样本</span></div><div class="table-wrap"><table><thead><tr><th>模型 ID</th><th>模型类型</th><th>癌种</th><th>组织来源</th><th>分子特征（示例）</th><th>状态</th></tr></thead><tbody id="modelRows"></tbody></table></div></div>
+  </section>
+  <section class="section" id="reports">
+   <div class="page-head"><div><h1>分析报告</h1><p>生成当前演示数据集的简要药物敏感性分析摘要。</p></div><div class="actions"><button class="btn primary" onclick="downloadReport()">下载报告 .txt ↓</button></div></div>
+   <div class="card"><div class="card-title"><h3>Drug Response Analysis Summary</h3><span>报告编号：ODI-DEMO-001</span></div><div class="report" id="reportContent"></div></div>
+  </section>
+  <section class="section" id="import">
+   <div class="page-head"><div><h1>数据导入与导出</h1><p>导入 CSV 格式的实验数据，在本地浏览器中进行基础字段校验。</p></div></div>
+   <div class="card"><div class="card-title"><h3>导入实验数据</h3><span>CSV · UTF-8</span></div><div class="upload"><p style="font-size:14px;font-weight:600">选择实验数据 CSV 文件</p><p class="muted">支持字段：compound, model, concentration_uM, viability_pct</p><input type="file" id="csvFile" accept=".csv,text/csv" onchange="importCSV(this.files[0])"><p class="muted" id="importStatus" style="font-size:11px;margin-top:12px">文件仅在本地浏览器读取，不会上传服务器。</p></div><div style="display:flex;gap:9px;margin-top:15px;flex-wrap:wrap"><button class="btn" onclick="downloadTemplate()">下载 CSV 模板 ↓</button><button class="btn" onclick="downloadCSV()">导出当前实验数据 ↓</button><button class="btn" onclick="downloadSensitivity()">导出 IC50 示例矩阵 ↓</button></div></div>
+   <div class="card" style="margin-top:16px"><div class="card-title"><h3>数据字段说明</h3></div><div class="table-wrap"><table><thead><tr><th>字段</th><th>说明</th><th>数据类型</th><th>校验规则</th></tr></thead><tbody><tr><td>compound</td><td>药物化合物名称或编号</td><td>文本</td><td>不能为空</td></tr><tr><td>model</td><td>肿瘤模型编号</td><td>文本</td><td>不能为空</td></tr><tr><td>concentration_uM</td><td>药物浓度（μM）</td><td>数值</td><td>必须大于等于 0</td></tr><tr><td>viability_pct</td><td>细胞存活率（%）</td><td>数值</td><td>0–150</td></tr></tbody></table></div></div>
+  </section>
+  <div class="footer">OncoDrug Intelligence · Portfolio Demonstration · All embedded records are synthetic and for demonstration only.</div>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const drugs=['Compound A','Compound B','Compound C','Compound D','Compound E'];
+const models=['PDO-001','PDO-002','PDX-003','CL-004','PDO-005'];
+const matrix=[
+[.42,1.20,.78,2.10,.63],
+[1.35,.58,1.10,.92,1.70],
+[.85,1.55,.48,1.30,.95],
+[2.10,1.80,1.45,.62,1.25],
+[.72,.95,1.88,1.10,.54]
+];
+const modelInfo=[
+['PDO-001','PDO','结直肠癌','消化道','KRAS mutation'],
+['PDO-002','PDO','乳腺癌','乳腺组织','ER-positive'],
+['PDX-003','PDX','肺腺癌','肺组织','EGFR alteration'],
+['CL-004','Cell line','胰腺癌','胰腺组织','KRAS mutation'],
+['PDO-005','PDO','胃癌','胃组织','HER2 status: illustrative'],
+['PDX-006','PDX','结直肠癌','消化道','APC alteration'],
+['CL-007','Cell line','乳腺癌','乳腺组织','Triple-negative'],
+['PDO-008','PDO','肺腺癌','肺组织','ALK status: illustrative']
+];
+let experiments=[];
+let seq=1;
+function seed(){experiments=[];for(let d=0;d<4;d++)for(let m=0;m<5;m++)for(let i=0;i<9;i++){let c=Math.pow(10,-2+i*.5);let ic=matrix[d][m];let v=Math.max(5,Math.min(110,100/(1+Math.pow(c/ic,1.15))+(Math.sin(i*2+d+m)*3)));experiments.push({id:'EXP-'+String(seq++).padStart(4,'0'),compound:drugs[d],model:models[m],concentration:+c.toFixed(4),viability:+v.toFixed(1),replicate:(i%3)+1,date:'2026-12-'+String(10+(i%6)).padStart(2,'0')})}}
+seed();
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+const names={overview:'分析总览',experiments:'实验数据',dose:'剂量反应',sensitivity:'敏感性比较',models:'肿瘤模型',reports:'分析报告',import:'数据导入 / 导出'};
+function go(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=names[id];if(id==='dose')drawDose();if(id==='sensitivity')drawSensitivity();if(id==='reports')renderReport();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function svgCanvas(id,draw){let c=document.getElementById(id);if(!c)return;let w=c.clientWidth||600,h=260,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;let x=c.getContext('2d');x.scale(dpr,dpr);draw(x,w,h)}
+function axes(x,w,h,yLabel){x.strokeStyle='#e8edf3';x.lineWidth=1;for(let i=0;i<=4;i++){let yy=25+i*(h-65)/4;x.beginPath();x.moveTo(45,yy);x.lineTo(w-15,yy);x.stroke();x.fillStyle='#8190a1';x.font='10px sans-serif';x.textAlign='right';x.fillText(String(100-i*25),38,yy+3)}x.fillStyle='#8190a1';x.textAlign='center';x.fillText(yLabel,w/2,h-5)}
+function curve(x,w,h,series){axes(x,w,h,'Cell viability (%)');let colors=['#2878c8','#35a7b7'];let concentrations=[.01,.03,.1,.3,1,3,10,30];series.forEach((s,k)=>{x.strokeStyle=colors[k];x.lineWidth=2.5;x.beginPath();s.forEach((v,i)=>{let xx=48+i*(w-75)/7,yy=25+(100-v)*(h-65)/100;if(i===0)x.moveTo(xx,yy);else x.lineTo(xx,yy)});x.stroke();s.forEach((v,i)=>{let xx=48+i*(w-75)/7,yy=25+(100-v)*(h-65)/100;x.fillStyle=colors[k];x.beginPath();x.arc(xx,yy,3.2,0,Math.PI*2);x.fill()})});x.fillStyle='#8190a1';x.font='10px sans-serif';x.textAlign='center';['0.01','0.03','0.1','0.3','1','3','10','30'].forEach((v,i)=>x.fillText(v,48+i*(w-75)/7,h-22))}
+function renderOverview(){let a=[96,94,88,76,57,31,16,9],b=[98,97,94,88,77,62,43,25];svgCanvas('overviewCurve',(x,w,h)=>curve(x,w,h,[a,b]));svgCanvas('distribution',(x,w,h)=>{let vals=[7,13,19,8,5],labs=['<0.5','0.5–1','1–1.5','1.5–2','>2'];let max=20;vals.forEach((v,i)=>{let bw=Math.min(38,(w-80)/7),xx=48+i*(w-75)/5,hh=v/max*(h-65);x.fillStyle=['#35a7b7','#2878c8','#6c9bc4','#d5a45c','#c97878'][i];x.fillRect(xx,h-35-hh,bw,hh);x.fillStyle='#8190a1';x.font='10px sans-serif';x.textAlign='center';x.fillText(v,xx+bw/2,h-40-hh);x.fillText(labs[i],xx+bw/2,h-17)});x.strokeStyle='#e8edf3';x.beginPath();x.moveTo(35,h-35);x.lineTo(w-15,h-35);x.stroke()});document.getElementById('recentRows').innerHTML=[['Compound A','PDO-001','Illustrative target A','0.42'],['Compound C','PDX-003','Illustrative target C','0.48'],['Compound B','PDO-002','Illustrative target B','0.58'],['Compound D','CL-004','Illustrative target D','0.62']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="tag green">示例结果</span></td></tr>`).join('')}
+function renderTables(){document.getElementById('experimentRows').innerHTML=experiments.slice(-45).reverse().map(e=>`<tr><td>${e.id}</td><td>${e.compound}</td><td>${e.model}</td><td>${e.concentration}</td><td>${e.viability}</td><td>${e.replicate}</td><td>${e.date}</td></tr>`).join('');document.getElementById('recordCount').textContent=experiments.length+' 条记录';document.getElementById('kExperiments').textContent=experiments.length;document.getElementById('modelRows').innerHTML=modelInfo.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td><td>${m[4]}</td><td><span class="tag green">可用于演示</span></td></tr>`).join('')}
+function addExperiment(){let c=Number(document.getElementById('newConc').value),v=Number(document.getElementById('newViability').value);if(!Number.isFinite(c)||c<0||!Number.isFinite(v)||v<0||v>150){toast('请检查浓度及存活率范围');return}experiments.push({id:'EXP-'+String(seq++).padStart(4,'0'),compound:document.getElementById('newDrug').value,model:document.getElementById('newModel').value,concentration:c,viability:v,replicate:1,date:'2026-12-15'});renderTables();toast('实验数据点已添加到当前会话')}
+function drawDose(){let d=document.getElementById('doseDrug').value,m=document.getElementById('doseModel').value,idx=drugs.indexOf(d),mi=models.indexOf(m),ic=matrix[idx][mi];let rows=experiments.filter(e=>e.compound===d&&e.model===m);let vals=rows.length?rows.sort((a,b)=>a.concentration-b.concentration).map(e=>e.viability):[96,91,82,69,51,34,19,10];svgCanvas('doseCurve',(x,w,h)=>curve(x,w,h,[vals.length>8?vals.slice(0,8):vals]));document.getElementById('ic50Value').textContent=ic.toFixed(2)+' μM';document.getElementById('dosePoints').textContent=rows.length;document.getElementById('minViability').textContent=(rows.length?Math.min(...rows.map(e=>e.viability)):12)+'%';document.getElementById('doseSummary').textContent=`${d} 在 ${m} 的示例 IC50 为 ${ic.toFixed(2)} μM。该数值来自内置演示矩阵，用于说明分析界面，不是由本页面执行的正式曲线拟合。`}
+function drawSensitivity(){let h=document.getElementById('heatmap');let out='<div></div>'+drugs.slice(0,5).map(d=>`<div class="heat-head">${d.replace('Compound ','Cmpd ')}</div>`).join('');models.forEach((m,j)=>{out+=`<div class="heat-name">${m}</div>`;drugs.slice(0,5).forEach((d,i)=>{let v=matrix[i][j],bg=v<.7?'#d8eee8':v<1.3?'#f8e9c9':'#f3d6d6';out+=`<div class="heat-cell" style="background:${bg}">${v.toFixed(2)}</div>`})});h.innerHTML=out;svgCanvas('compareChart',(x,w,h)=>{let vals=matrix[0],max=2.2;vals.forEach((v,i)=>{let bw=32,xx=55+i* (w-90)/5,hh=v/max*(h-65);x.fillStyle='#2878c8';x.fillRect(xx,h-35-hh,bw,hh);x.fillStyle='#718096';x.font='10px sans-serif';x.textAlign='center';x.fillText(v.toFixed(2),xx+bw/2,h-40-hh);x.fillText(models[i],xx+bw/2,h-17)});x.strokeStyle='#e8edf3';x.beginPath();x.moveTo(35,h-35);x.lineTo(w-15,h-35);x.stroke()})}
+function renderReport(){let el=document.getElementById('reportContent');el.innerHTML=`<h3>1. 分析范围</h3><p>本演示平台展示药物化合物与肿瘤模型之间的体外剂量反应分析流程。示例矩阵包含 ${drugs.length} 种化合物与 ${models.length} 个模型组合；实验数据表当前包含 ${experiments.length} 条记录。</p><h3>2. 主要观察</h3><p>示例矩阵中 Compound A 在 PDO-001 的 IC50 为 ${matrix[0][0].toFixed(2)} μM；Compound C 在 PDX-003 的 IC50 为 ${matrix[2][2].toFixed(2)} μM。不同模型间的数值差异说明药物响应可能具有模型依赖性。</p><h3>3. 方法学说明</h3><p>IC50 用于描述达到半数最大抑制效应所需的浓度。正式分析通常需要基于原始重复实验数据进行剂量反应曲线拟合，并报告拟合方法、置信区间、重复数及质量控制结果。</p><h3>4. 限制</h3><p>本项目使用虚构模拟数据。当前版本不执行正式的四参数 Logistic 非线性回归，不连接真实实验数据库，也不提供临床疗效预测。结果仅用于演示数据分析工作流。</p>`}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n')}
+function saveFile(name,content,type='text/csv;charset=utf-8'){let blob=new Blob(['\ufeff'+content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function downloadCSV(){let rows=[['experiment_id','compound','model','concentration_uM','viability_pct','replicate','date'],...experiments.map(e=>[e.id,e.compound,e.model,e.concentration,e.viability,e.replicate,e.date])];saveFile('oncodrug_experiment_data.csv',csv(rows));toast('实验数据 CSV 已导出')}
+function downloadSensitivity(){let rows=[['compound',...models],...drugs.map((d,i)=>[d,...matrix[i]])];saveFile('oncodrug_ic50_matrix.csv',csv(rows));toast('IC50 矩阵已导出')}
+function downloadTemplate(){saveFile('oncodrug_import_template.csv',csv([['compound','model','concentration_uM','viability_pct'],['Compound A','PDO-001',0.1,85]]));toast('CSV 模板已下载')}
+function downloadReport(){renderReport();let textContent=document.getElementById('reportContent').innerText;saveFile('oncodrug_analysis_summary.txt','OncoDrug Intelligence - Analysis Summary\n\n'+textContent,'text/plain;charset=utf-8');toast('分析报告已导出')}
+function importCSV(file){if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let lines=String(reader.result).trim().split(/\r?\n/),head=lines.shift().split(',').map(s=>s.trim().replace(/^"|"$/g,'')),required=['compound','model','concentration_uM','viability_pct'];if(!required.every(k=>head.includes(k)))throw Error('缺少必要字段：'+required.join(', '));let added=0;lines.forEach(line=>{let vals=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g).filter(Boolean).map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'));let o={};head.forEach((k,i)=>o[k]=vals[i]);let c=Number(o.concentration_uM),v=Number(o.viability_pct);if(o.compound&&o.model&&Number.isFinite(c)&&c>=0&&Number.isFinite(v)&&v>=0&&v<=150){experiments.push({id:'EXP-'+String(seq++).padStart(4,'0'),compound:o.compound,model:o.model,concentration:c,viability:v,replicate:1,date:'2026-12-15'});added++}});renderTables();document.getElementById('importStatus').textContent=`导入完成：新增 ${added} 条有效记录；无效行已跳过。`;toast(`成功导入 ${added} 条记录`)}catch(e){document.getElementById('importStatus').textContent='导入失败：'+e.message;toast('CSV 格式不符合要求')}};reader.readAsText(file)}
+function resizeCharts(){renderOverview();if(document.getElementById('dose').classList.contains('active'))drawDose();if(document.getElementById('sensitivity').classList.contains('active'))drawSensitivity()}
+renderTables();renderOverview();renderReport();window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(resizeCharts,180)});
+</script>
+</body>
+</html>
